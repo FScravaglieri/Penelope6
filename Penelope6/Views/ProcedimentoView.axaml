@@ -9,7 +9,7 @@
     <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%">
       <GradientStop Color="#16A34A" Offset="0.0" />
       <GradientStop Color="#0D7A3E" Offset="0.55" />
-      <GradientStop Color="#064E3B" Offset="1.0" />
+        <GradientStop Color="#064E3B" Offset="1.0" />
     </LinearGradientBrush>
   </UserControl.Background>
 
