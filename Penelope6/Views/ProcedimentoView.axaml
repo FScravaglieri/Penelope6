@@ -1,0 +1,322 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:Penelope6.ViewModels"
+             x:Name="ProcRoot"
+             x:Class="Penelope6.Views.ProcedimentoView"
+             x:DataType="vm:ProcedimentoViewModel">
+
+  <UserControl.Background>
+    <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%">
+      <GradientStop Color="#16A34A" Offset="0.0" />
+      <GradientStop Color="#0D7A3E" Offset="0.55" />
+      <GradientStop Color="#064E3B" Offset="1.0" />
+    </LinearGradientBrush>
+  </UserControl.Background>
+
+  <Grid RowDefinitions="Auto,*,Auto" Margin="14">
+
+    <!-- =================================================================== -->
+    <!-- 1. HEADER SUPERIORE VERDE CON LOGO P6 AI E BREADCRUMB               -->
+    <!-- =================================================================== -->
+    <Grid Grid.Row="0" ColumnDefinitions="Auto,*,Auto" Margin="0,0,0,12">
+      <Image Grid.Column="0"
+             Source="avares://Penelope6/Assets/logo_p6_header_trasparente.png"
+             Width="58" Height="58"
+             Stretch="Uniform"
+             VerticalAlignment="Center" />
+
+      <StackPanel Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center" Spacing="4">
+        <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+          <TextBlock Text="Penelope CTU 6" Foreground="White" FontWeight="Bold" FontSize="21" VerticalAlignment="Center" />
+          <Border Background="#22C55E" CornerRadius="10" Padding="8,2" VerticalAlignment="Center">
+            <TextBlock Text="• v6.1.0 • AI Pro" Foreground="White" FontWeight="Bold" FontSize="11.5" />
+          </Border>
+          <Button Content="← Home"
+                  Command="{Binding TornaHomeCommand}"
+                  Background="#15803D" Foreground="White"
+                  BorderBrush="#86EFAC" BorderThickness="1"
+                  CornerRadius="12" Padding="12,4"
+                  FontWeight="SemiBold" FontSize="12.5" />
+        </StackPanel>
+
+        <TextBlock Foreground="#D1FAE5" FontSize="12.5" TextTrimming="CharacterEllipsis">
+          <Run Text="{Binding TribunaleTitolo}" FontWeight="Bold" />
+          <Run Text=" • " />
+          <Run Text="{Binding RegistroTitolo}" />
+          <Run Text=" • " />
+          <Run Text="{Binding PercorsoCartella}" />
+        </TextBlock>
+      </StackPanel>
+
+      <Border Grid.Column="2" Background="#065F46" BorderBrush="#34D399" BorderThickness="1"
+              CornerRadius="18" Padding="12,6" VerticalAlignment="Center">
+        <StackPanel Orientation="Horizontal" Spacing="8">
+          <TextBlock Text="👤" FontSize="15" VerticalAlignment="Center" />
+          <TextBlock Text="{Binding UtenteCorrente}" Foreground="White" FontWeight="SemiBold" FontSize="13" VerticalAlignment="Center" />
+        </StackPanel>
+      </Border>
+    </Grid>
+
+    <!-- =================================================================== -->
+    <!-- 2. CORPO PRINCIPALE CON 3 SPLITTER RIDIMENSIONABILI                 -->
+    <!-- =================================================================== -->
+    <Grid Grid.Row="1" ColumnDefinitions="295,8,*">
+
+      <!-- COLONNA SINISTRA: FILTRI STATO + LISTA PROCEDIMENTI -->
+      <Border Grid.Column="0" MinWidth="220" Background="White" CornerRadius="14" Padding="12" BoxShadow="0 4 14 0 #26000000">
+        <Grid RowDefinitions="Auto,Auto,Auto,*,Auto">
+
+          <WrapPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,8">
+            <Button Content="🔴 Allarme" Command="{Binding FiltraPerStatoCommand}" CommandParameter="Allarme"
+                    Background="#FEE2E2" Foreground="#991B1B" CornerRadius="12" Padding="8,4" Margin="0,0,5,5" FontSize="11.5" FontWeight="SemiBold" />
+            <Button Content="⚠️ Scadenza" Command="{Binding FiltraPerStatoCommand}" CommandParameter="Scadenza"
+                    Background="#FEF3C7" Foreground="#92400E" CornerRadius="12" Padding="8,4" Margin="0,0,5,5" FontSize="11.5" FontWeight="SemiBold" />
+            <Button Content="📝 Da fare" Command="{Binding FiltraPerStatoCommand}" CommandParameter="Da fare"
+                    Background="#E0F2FE" Foreground="#075985" CornerRadius="12" Padding="8,4" Margin="0,0,5,5" FontSize="11.5" FontWeight="SemiBold" />
+            <Button Content="💶 Fatturabile" Command="{Binding FiltraPerStatoCommand}" CommandParameter="Fatturabile"
+                    Background="#DCFCE7" Foreground="#166534" CornerRadius="12" Padding="8,4" Margin="0,0,0,5" FontSize="11.5" FontWeight="SemiBold" />
+          </WrapPanel>
+
+          <TextBox Grid.Row="1"
+                   Text="{Binding FiltroRicerca}"
+                   Watermark="🔍 Cerca procedimento (RG o nome)..."
+                   CornerRadius="10" Height="36" Margin="0,0,0,10" />
+
+          <TextBlock Grid.Row="2" Text="Lista Procedimenti" Foreground="#111827" FontWeight="Bold" FontSize="15" Margin="2,0,0,8" />
+
+          <DataGrid Grid.Row="3"
+                    ItemsSource="{Binding ProcedimentiFiltrati}"
+                    SelectedItem="{Binding SelectedProcedimento}"
+                    AutoGenerateColumns="False"
+                    IsReadOnly="True"
+                    GridLinesVisibility="Horizontal"
+                    HorizontalGridLinesBrush="#F3F4F6"
+                    HeadersVisibility="Column"
+                    BorderThickness="1"
+                    BorderBrush="#E5E7EB"
+                    CornerRadius="8"
+                    RowHeight="36">
+            <DataGrid.Columns>
+              <DataGridTextColumn Header="RG" Binding="{Binding Rg}" Width="82" FontWeight="Bold" />
+              <DataGridTemplateColumn Header="Stato" Width="88">
+                <DataGridTemplateColumn.CellTemplate>
+                  <DataTemplate x:DataType="vm:ProcedimentoItem">
+                    <Border Background="{Binding StatoBadgeColor}" CornerRadius="10" Padding="6,2" HorizontalAlignment="Left" VerticalAlignment="Center">
+                      <StackPanel Orientation="Horizontal" Spacing="4">
+                        <TextBlock Text="{Binding StatoIcon}" FontSize="11" VerticalAlignment="Center" />
+                        <TextBlock Text="{Binding Stato}" FontSize="11" FontWeight="SemiBold" Foreground="#111827" VerticalAlignment="Center" />
+                      </StackPanel>
+                    </Border>
+                  </DataTemplate>
+                </DataGridTemplateColumn.CellTemplate>
+              </DataGridTemplateColumn>
+              <DataGridTextColumn Header="Nome" Binding="{Binding Nome}" Width="*" />
+            </DataGrid.Columns>
+          </DataGrid>
+
+          <TextBlock Grid.Row="4" Margin="2,8,0,0" Foreground="#6B7280" FontSize="12">
+            <Run Text="{Binding ProcedimentiFiltrati.Count}" FontWeight="Bold" />
+            <Run Text=" procedimenti" />
+          </TextBlock>
+        </Grid>
+      </Border>
+
+      <!-- SPLITTER 1: COLONNA SINISTRA <-> AREA DESTRA -->
+      <GridSplitter Grid.Column="1"
+                    Width="8"
+                    Background="Transparent"
+                    ResizeDirection="Columns"
+                    Cursor="SizeWestEast" />
+
+      <!-- AREA PRINCIPALE DESTRA -->
+      <Grid Grid.Column="2" RowDefinitions="Auto,10,*">
+
+        <!-- CARD A: DATI PROCEDIMENTO / FATTURA -->
+        <Border Grid.Row="0" Background="White" CornerRadius="14" Padding="14" BoxShadow="0 4 14 0 #26000000">
+          <StackPanel Spacing="10">
+            <Grid ColumnDefinitions="Auto,*,Auto">
+              <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="8">
+                <Button Content="📁 Procedimento"
+                        Background="#16A34A" Foreground="White" FontWeight="Bold"
+                        CornerRadius="8" Padding="14,6" />
+                <Button Content="🧾 Fattura"
+                        Background="#F3F4F6" Foreground="#374151" FontWeight="SemiBold"
+                        CornerRadius="8" Padding="14,6" />
+              </StackPanel>
+
+              <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="8">
+                <Button Content="➕ Nuovo" Command="{Binding NuovoProcedimentoCommand}"
+                        Background="#16A34A" Foreground="White" FontWeight="Bold"
+                        CornerRadius="8" Padding="12,6" />
+                <Button Content="🗑️ Elimina" Command="{Binding EliminaProcedimentoCommand}"
+                        Classes="penelopeActionBtn" Padding="12,6" />
+              </StackPanel>
+            </Grid>
+
+            <Grid ColumnDefinitions="Auto,110,14,Auto,90,14,Auto,1.3*,14,Auto,*" VerticalAlignment="Center">
+              <TextBlock Grid.Column="0" Text="R.G." FontWeight="Bold" Foreground="#374151" VerticalAlignment="Center" Margin="0,0,8,0" />
+              <TextBox Grid.Column="1" Text="{Binding SelectedProcedimento.Rg}" Height="34" />
+
+              <TextBlock Grid.Column="3" Text="Anno" FontWeight="Bold" Foreground="#374151" VerticalAlignment="Center" Margin="0,0,8,0" />
+              <TextBox Grid.Column="4" Text="{Binding SelectedProcedimento.Anno}" Height="34" />
+
+              <TextBlock Grid.Column="6" Text="Giudice" FontWeight="Bold" Foreground="#374151" VerticalAlignment="Center" Margin="0,0,8,0" />
+              <TextBox Grid.Column="7" Text="{Binding SelectedProcedimento.Giudice}" Height="34" />
+
+              <TextBlock Grid.Column="9" Text="Co CTU" FontWeight="Bold" Foreground="#374151" VerticalAlignment="Center" Margin="0,0,8,0" />
+              <TextBox Grid.Column="10" Text="{Binding SelectedProcedimento.CoCtu}" Height="34" />
+            </Grid>
+
+            <Grid ColumnDefinitions="Auto,*,Auto,Auto,Auto,14,Auto,*,Auto,Auto,Auto,Auto" VerticalAlignment="Center">
+              <TextBlock Grid.Column="0" Text="Ricorrente" FontWeight="Bold" Foreground="#374151" VerticalAlignment="Center" Margin="0,0,8,0" />
+              <ComboBox Grid.Column="1" ItemsSource="{Binding RicorrentiDisponibili}" SelectedItem="{Binding SelectedProcedimento.Ricorrente}" HorizontalAlignment="Stretch" Height="34" />
+              <Button Grid.Column="2" Content="+" Classes="penelopeActionBtn" Padding="9,4" Margin="4,0,0,0" />
+              <Button Grid.Column="3" Content="-" Classes="penelopeActionBtn" Padding="9,4" Margin="4,0,0,0" />
+              <Button Grid.Column="4" Content="✏️ Modifica" Classes="penelopeActionBtn" Padding="10,4" Margin="4,0,0,0" />
+
+              <TextBlock Grid.Column="6" Text="Resistente" FontWeight="Bold" Foreground="#374151" VerticalAlignment="Center" Margin="0,0,8,0" />
+              <ComboBox Grid.Column="7" ItemsSource="{Binding ResistentiDisponibili}" SelectedItem="{Binding SelectedProcedimento.Resistente}" HorizontalAlignment="Stretch" Height="34" />
+              <Button Grid.Column="8" Content="+" Classes="penelopeActionBtn" Padding="9,4" Margin="4,0,0,0" />
+              <Button Grid.Column="9" Content="-" Classes="penelopeActionBtn" Padding="9,4" Margin="4,0,0,0" />
+              <Button Grid.Column="10" Content="✏️ Modifica" Classes="penelopeActionBtn" Padding="10,4" Margin="4,0,0,0" />
+              <Border Grid.Column="11" Background="#F59E0B" CornerRadius="12" Padding="10,5" Margin="6,0,0,0" VerticalAlignment="Center">
+                <TextBlock Text="FNOMCeO" Foreground="White" FontWeight="Bold" FontSize="11.5" />
+              </Border>
+            </Grid>
+          </StackPanel>
+        </Border>
+
+        <!-- AREA INFERIORE DESTRA CON SPLITTER ORIZZONTALE TRA DUE RIGHE '*' -->
+        <Grid Grid.Row="2" RowDefinitions="1.1*,8,1*">
+
+          <!-- CARD B: COMUNICAZIONI & DEPOSITI TELEMATICI -->
+          <Border Grid.Row="0" MinHeight="120" Background="White" CornerRadius="14" Padding="12" BoxShadow="0 4 14 0 #26000000">
+            <Grid RowDefinitions="Auto,*">
+              <TextBlock Grid.Row="0" Text="Comunicazioni &amp; Depositi Telematici" Foreground="#111827" FontWeight="Bold" FontSize="15" Margin="2,0,0,8" />
+
+              <DataGrid Grid.Row="1"
+                        ItemsSource="{Binding Comunicazioni}"
+                        AutoGenerateColumns="False"
+                        IsReadOnly="True"
+                        GridLinesVisibility="Horizontal"
+                        HorizontalGridLinesBrush="#E5E7EB"
+                        HeadersVisibility="Column"
+                        BorderThickness="1"
+                        BorderBrush="#E5E7EB"
+                        CornerRadius="8"
+                        RowHeight="34">
+                <DataGrid.Columns>
+                  <DataGridTextColumn Header="Data" Binding="{Binding Data}" Width="88" />
+                  <DataGridTextColumn Header="Da" Binding="{Binding Da}" Width="1.2*" />
+                  <DataGridTextColumn Header="Oggetto" Binding="{Binding Oggetto}" Width="1.3*" />
+                  <DataGridTextColumn Header="Dettagli" Binding="{Binding Dettagli}" Width="1.2*" FontWeight="SemiBold" />
+                  <DataGridTextColumn Header="Cartella / Account" Binding="{Binding Cartella}" Width="135" />
+                  <DataGridTemplateColumn Header="Azioni AI" Width="125">
+                    <DataGridTemplateColumn.CellTemplate>
+                      <DataTemplate x:DataType="vm:ComunicazioneTelematicaItem">
+                        <Button Content="✨ Riassumi AI"
+                                Command="{Binding #ProcRoot.((vm:ProcedimentoViewModel)DataContext).RiassumiComunicazioneAiCommand}"
+                                CommandParameter="{Binding}"
+                                Background="#ECFDF5" Foreground="#065F46" BorderBrush="#A7F3D0" BorderThickness="1"
+                                FontSize="11.5" FontWeight="Bold"
+                                CornerRadius="8" Padding="8,3"
+                                HorizontalAlignment="Center" VerticalAlignment="Center" />
+                      </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                  </DataGridTemplateColumn>
+                </DataGrid.Columns>
+              </DataGrid>
+            </Grid>
+          </Border>
+
+          <!-- SPLITTER 2: COMUNICAZIONI <-> FASCICOLO E NOTE -->
+          <GridSplitter Grid.Row="1"
+                        Height="8"
+                        Background="Transparent"
+                        ResizeDirection="Rows"
+                        Cursor="SizeNorthSouth" />
+
+          <!-- CARD C (FASCICOLO) + SPLITTER 3 + CARD D (NOTE) -->
+          <Grid Grid.Row="2" MinHeight="140" ColumnDefinitions="1.15*,8,*">
+
+            <!-- CARD C: SCHEDE FASCICOLO -->
+            <Border Grid.Column="0" MinWidth="250" Background="White" CornerRadius="14" Padding="12" BoxShadow="0 4 14 0 #26000000">
+              <TabControl SelectedIndex="{Binding ActiveBottomTabIndex}">
+                <TabItem Header="📂 Fascicolo">
+                  <TreeView ItemsSource="{Binding AlberoFascicolo}" Margin="0,6,0,0">
+                    <TreeView.ItemTemplate>
+                      <TreeDataTemplate x:DataType="vm:CartellaFascicoloNode" ItemsSource="{Binding SottoCartelle}">
+                        <StackPanel Orientation="Horizontal" Spacing="6">
+                          <TextBlock Text="{Binding Icona}" />
+                          <TextBlock Text="{Binding Titolo}" FontWeight="SemiBold" />
+                        </StackPanel>
+                      </TreeDataTemplate>
+                    </TreeView.ItemTemplate>
+                  </TreeView>
+                </TabItem>
+                <TabItem Header="📅 Generale">
+                  <TextBlock Text="Date Giuramento, PEC INPS, Visita Peritale e Prossima Udienza." Margin="8" Foreground="#374151" />
+                </TabItem>
+                <TabItem Header="⏳ Termini">
+                  <TextBlock Text="Scadenze invio Bozza, Note delle parti e Deposito CTU." Margin="8" Foreground="#374151" />
+                </TabItem>
+                <TabItem Header="💶 Pagamento">
+                  <TextBlock Text="Decreto di Liquidazione, Proforma e Fattura Elettronica." Margin="8" Foreground="#374151" />
+                </TabItem>
+                <TabItem Header="⚙️ Altro">
+                  <TextBlock Text="Deposito cartaceo e chiusura fascicolo." Margin="8" Foreground="#374151" />
+                </TabItem>
+              </TabControl>
+            </Border>
+
+            <!-- SPLITTER 3: FASCICOLO <-> NOTE -->
+            <GridSplitter Grid.Column="1"
+                          Width="8"
+                          Background="Transparent"
+                          ResizeDirection="Columns"
+                          Cursor="SizeWestEast" />
+
+            <!-- CARD D: NOTE PROCEDIMENTO -->
+            <Border Grid.Column="2" MinWidth="210" Background="White" CornerRadius="14" Padding="12" BoxShadow="0 4 14 0 #26000000">
+              <Grid RowDefinitions="Auto,*">
+                <TextBlock Grid.Row="0" Text="📝 Note Procedimento" Foreground="#111827" FontWeight="Bold" FontSize="15" Margin="2,0,0,8" />
+                <TextBox Grid.Row="1"
+                         Text="{Binding SelectedProcedimento.Note}"
+                         AcceptsReturn="True"
+                         TextWrapping="Wrap"
+                         VerticalContentAlignment="Top"
+                         Background="#F9FAFB"
+                         BorderBrush="#E5E7EB"
+                         CornerRadius="10"
+                         Padding="10"
+                         FontSize="13.5" />
+              </Grid>
+            </Border>
+          </Grid>
+        </Grid>
+      </Grid>
+    </Grid>
+
+    <!-- =================================================================== -->
+    <!-- 3. BARRA INFERIORE AZIONI                                           -->
+    <!-- =================================================================== -->
+    <Grid Grid.Row="2" ColumnDefinitions="*,Auto" Margin="0,10,0,0">
+      <TextBlock Grid.Column="0" Text="{Binding StatusBarMessage}" Foreground="#D1FAE5" VerticalAlignment="Center" FontSize="12.5" />
+
+      <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="10">
+        <Button Content="💾 Salva" Command="{Binding SalvaProcedimentoCommand}" Classes="penelopeActionBtn" />
+        <Button Content="📎 Allegati" Classes="penelopeActionBtn" />
+        <Button Content="✉️ Invia PEC" Classes="penelopeActionBtn" />
+        <Button Command="{Binding ApriAssistenteAiCommand}"
+                Background="#10B981" Foreground="White" BorderBrush="#A7F3D0" BorderThickness="1.5"
+                CornerRadius="10" Padding="14,7" FontWeight="Bold">
+          <StackPanel Orientation="Horizontal" Spacing="6">
+            <TextBlock Text="🤖✨" FontSize="16" VerticalAlignment="Center" />
+            <TextBlock Text="Chiedi a Penelope AI" VerticalAlignment="Center" />
+          </StackPanel>
+        </Button>
+      </StackPanel>
+    </Grid>
+
+  </Grid>
+</UserControl>

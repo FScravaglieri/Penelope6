@@ -1,0 +1,28 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="$(AvaloniaVersion)" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="$(AvaloniaVersion)" />
+    <PackageReference Include="Avalonia.Fonts.Inter" Version="$(AvaloniaVersion)" />
+    <PackageReference Include="Avalonia.Controls.DataGrid" Version="$(AvaloniaVersion)" />
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+  </ItemGroup>
+<ItemGroup>
+  <AvaloniaResource Include="Assets\**" />
+</ItemGroup>
+<ItemGroup>
+  <AvaloniaXaml Remove="Views\SplashWindow.axaml" />
+</ItemGroup>
+<ItemGroup>
+  <Compile Update="Views\ProcedimentoWindow.axaml.cs">
+    <DependentUpon>ProcedimentoWindow.axaml</DependentUpon>
+  </Compile>
+  <Compile Update="Views\SplashWidow.axaml.cs">
+    <DependentUpon>SplashWidow.axaml</DependentUpon>
+  </Compile>
+</ItemGroup>
+</Project>

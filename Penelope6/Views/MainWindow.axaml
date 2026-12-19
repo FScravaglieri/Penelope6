@@ -1,0 +1,15 @@
+<Window xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:views="clr-namespace:Penelope6.Views"
+        x:Class="Penelope6.Views.MainWindow"
+        Title="Penelope 6 - Gestione Fascicoli &amp; AI"
+        WindowDecorations="Full"
+        ExtendClientAreaToDecorationsHint="False"
+        CanResize="True"
+        CanMinimize="True"
+        CanMaximize="True"
+        MinWidth="380" MinHeight="640"
+        Width="1220" Height="820"
+        WindowStartupLocation="CenterScreen">
+  <views:MainView />
+</Window>

@@ -1,0 +1,62 @@
+<Window xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="clr-namespace:Penelope6.ViewModels"
+        x:Class="Penelope6.Views.SplashWindow"
+        x:DataType="vm:MainViewModel"
+        WindowDecorations="None"
+        TransparencyLevelHint="Transparent"
+        Background="Transparent"
+        CanResize="False"
+        ShowInTaskbar="False"
+        Topmost="True"
+        SizeToContent="WidthAndHeight"
+        WindowStartupLocation="CenterScreen">
+
+  <Border CornerRadius="24"
+          BorderBrush="#86EFAC"
+          BorderThickness="2"
+          Padding="28,24"
+          Margin="16"
+          Opacity="{Binding SplashOpacity}"
+          BoxShadow="0 12 28 0 #66000000">
+    <Border.Transitions>
+      <Transitions>
+        <DoubleTransition Property="Opacity" Duration="0:0:0.45" Easing="CubicEaseOut" />
+      </Transitions>
+    </Border.Transitions>
+
+    <Border.Background>
+      <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%">
+        <GradientStop Color="#16A34A" Offset="0.0" />
+        <GradientStop Color="#0D7A3E" Offset="0.55" />
+        <GradientStop Color="#064E3B" Offset="1.0" />
+      </LinearGradientBrush>
+    </Border.Background>
+
+    <StackPanel HorizontalAlignment="Center" Spacing="10" Width="260">
+      <Image Source="avares://Penelope6/Assets/logo_p6_splash_trasparente.png"
+             Width="185" Height="185"
+             Stretch="Uniform"
+             HorizontalAlignment="Center" />
+
+      <TextBlock Text="Penelope 6"
+                 Foreground="White"
+                 FontWeight="Black"
+                 FontSize="24"
+                 HorizontalAlignment="Center" />
+
+      <ProgressBar IsIndeterminate="True"
+                   Height="6"
+                   CornerRadius="3"
+                   Foreground="#34D399"
+                   Background="#064E3B" />
+
+      <TextBlock Text="{Binding SplashStatusText}"
+                 Foreground="#D1FAE5"
+                 FontSize="12.5"
+                 TextAlignment="Center"
+                 TextWrapping="Wrap"
+                 HorizontalAlignment="Center" />
+    </StackPanel>
+  </Border>
+</Window>

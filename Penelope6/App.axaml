@@ -1,0 +1,71 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="Penelope6.App"
+             RequestedThemeVariant="Light">
+  <Application.Styles>
+    <FluentTheme />
+    <StyleInclude Source="avares://Avalonia.Controls.DataGrid/Themes/Fluent.xaml" />
+
+    <!-- Pulsanti menu laterale destro (testo e icone più grandi) -->
+ <Style Selector="Button.penelopeMenuBtn">
+      <Setter Property="Background" Value="#F3F4F6" />
+      <Setter Property="Foreground" Value="#111827" />
+      <Setter Property="BorderBrush" Value="#D1D5DB" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="9" />
+      <Setter Property="Padding" Value="10,6" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="FontSize" Value="15" />
+      <Setter Property="HorizontalAlignment" Value="Stretch" />
+      <Setter Property="HorizontalContentAlignment" Value="Left" />
+    </Style>
+
+    <!-- Pulsanti azione (Cruscotto, Aiuto, Nascondi Evento, Compra) -->
+    <Style Selector="Button.penelopeActionBtn">
+      <Setter Property="Background" Value="#E5E7EB" />
+      <Setter Property="Foreground" Value="#111827" />
+      <Setter Property="BorderBrush" Value="#9CA3AF" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="8" />
+      <Setter Property="Padding" Value="14,5" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="FontSize" Value="14" />
+      <Setter Property="HorizontalContentAlignment" Value="Center" />
+    </Style>
+
+    <!-- Pulsanti azione (Cruscotto, Aiuto, Nascondi Evento, Compra) -->
+    <Style Selector="Button.penelopeActionBtn">
+      <Setter Property="Background" Value="#E5E7EB" />
+      <Setter Property="Foreground" Value="#111827" />
+      <Setter Property="BorderBrush" Value="#9CA3AF" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="8" />
+      <Setter Property="Padding" Value="16,10" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="FontSize" Value="15" />
+      <Setter Property="HorizontalContentAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Button.penelopeActionBtn:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="#D1D5DB" />
+      <Setter Property="Foreground" Value="#111827" />
+    </Style>
+     
+
+    <!-- Pulsanti azione (Cruscotto, Aiuto, Nascondi Evento, Compra) -->
+    <Style Selector="Button.penelopeActionBtn">
+      <Setter Property="Background" Value="#E5E7EB" />
+      <Setter Property="Foreground" Value="#111827" />
+      <Setter Property="BorderBrush" Value="#9CA3AF" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="8" />
+      <Setter Property="Padding" Value="14,8" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="FontSize" Value="13" />
+      <Setter Property="HorizontalContentAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Button.penelopeActionBtn:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="#D1D5DB" />
+      <Setter Property="Foreground" Value="#111827" />
+    </Style>
+  </Application.Styles>
+</Application>
